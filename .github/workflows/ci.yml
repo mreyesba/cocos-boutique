@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: cocos_boutique
+          POSTGRES_PASSWORD: cocos_boutique_ci_password
+          POSTGRES_DB: cocos_boutique_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cocos_boutique -d cocos_boutique_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    defaults:
+      run:
+        working-directory: backend/app
+    env:
+      # Dummy values — nothing here touches a real service. DATABASE_URL is
+      # only read because config.py requires it at import time; the test
+      # suite uses TEST_DATABASE_URL against the service container above.
+      DATABASE_URL: postgresql+psycopg://cocos_boutique:cocos_boutique_ci_password@localhost:5432/cocos_boutique_test
+      TEST_DATABASE_URL: postgresql+psycopg://cocos_boutique:cocos_boutique_ci_password@localhost:5432/cocos_boutique_test
+      DEBUG: "False"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.0.1
+        with:
+          python-version: "3.14"
+
+      - run: uv sync
+
+      - run: uv run pytest -q
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - run: npm run lint
+
+      - run: npx playwright install --with-deps chromium
+
+      # vitest browser mode can flake on a cold Vite dep-optimizer cache
+      # (vitest-dev/vitest#7333, #8447) — retry once.
+      - run: npm run test -- --run || npm run test -- --run
