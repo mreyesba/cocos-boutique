@@ -1,0 +1,22 @@
+Cocos schema
+
+order 
+{
+	costumerId:
+	itemName:
+	itemDescription(opt):
+	notes(opt):
+	balance:
+	dueDate:
+	orderDate:
+}
+
+costumer
+{
+	costumerId:
+	costumerName:
+	telNumber:
+	email(opt):
+	location(opt):
+	taxInfo(rfc)(opt):
+}

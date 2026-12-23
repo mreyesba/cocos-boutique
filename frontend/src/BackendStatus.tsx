@@ -4,17 +4,17 @@ import { getReadiness } from './api.ts'
 type Status = 'checking' | 'ok' | 'database-down' | 'unreachable'
 
 const LABELS: Record<Status, string> = {
-  checking: 'Checking backend…',
-  ok: 'Backend and database are up',
-  'database-down': 'Backend is up, database is unreachable',
-  unreachable: 'Backend is unreachable',
+  checking: 'Revisando el servidor…',
+  ok: 'Servidor y base de datos en línea',
+  'database-down': 'El servidor responde, pero la base de datos no',
+  unreachable: 'No hay conexión con el servidor',
 }
 
 const DOT: Record<Status, string> = {
-  checking: 'bg-gray-400',
-  ok: 'bg-green-500',
-  'database-down': 'bg-amber-500',
-  unreachable: 'bg-red-500',
+  checking: 'bg-muted-foreground',
+  ok: 'bg-success-soft-foreground',
+  'database-down': 'bg-warning',
+  unreachable: 'bg-destructive',
 }
 
 export default function BackendStatus() {
@@ -34,7 +34,7 @@ export default function BackendStatus() {
   }, [])
 
   return (
-    <p role="status" className="flex items-center gap-2 text-sm text-gray-600">
+    <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
       <span className={`h-2.5 w-2.5 rounded-full ${DOT[status]}`} aria-hidden />
       {LABELS[status]}
     </p>

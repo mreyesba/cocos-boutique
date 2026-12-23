@@ -57,3 +57,27 @@ def client(db):
     app.dependency_overrides[get_db] = override_get_db
     yield TestClient(app)
     app.dependency_overrides.clear()
+
+
+# --- accounts ------------------------------------------------------------------
+
+OWNER_PASSWORD = "correct horse battery"
+
+
+@pytest.fixture
+def owner(db):
+    import models
+    from security import hash_password
+
+    user = models.User(username="owner", display_name="Coco", password=hash_password(OWNER_PASSWORD))
+    db.add(user)
+    db.commit()
+    return user
+
+
+@pytest.fixture
+def logged_in(client, owner):
+    """The test client with the owner's session cookie."""
+    response = client.post("/api/login", json={"username": "owner", "password": OWNER_PASSWORD})
+    assert response.status_code == 200, response.text
+    return client

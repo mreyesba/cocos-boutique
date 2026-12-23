@@ -1,1 +1,140 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Design tokens. Components use these through Tailwind classes (bg-primary,
+   text-muted-foreground, ...), never raw colors, so the palette lives here only.
+   Warm ivory canvas, plum for actions; light theme only for now. */
+:root {
+  color-scheme: light;
+
+  --background: #f8f4f1;
+  --foreground: #2b1d24;
+  --card: #ffffff;
+  --card-foreground: #2b1d24;
+  --popover: #ffffff;
+  --popover-foreground: #2b1d24;
+  --primary: #85234f;             /* plum: actions, current page */
+  --primary-foreground: #ffffff;
+  --secondary: #f1e9ec;
+  --secondary-foreground: #2b1d24;
+  --muted: #f3ecee;
+  --muted-foreground: #6b5560;    /* 6.6:1 on white */
+  --accent: #f7e8ef;
+  --accent-foreground: #6a1b3f;
+  --destructive: #b42318;
+  --border: #e8dde1;
+  --input: #dccfd5;
+  --ring: #85234f;
+
+  /* Status */
+  --warning: #b45309;             /* overdue */
+  --warning-soft: #fdf0e1;
+  --warning-soft-foreground: #8a3c06;
+  --success-soft: #e4f3e8;        /* ready / paid */
+  --success-soft-foreground: #1d6b35;
+  --info-soft: #eaf0fb;           /* pending */
+  --info-soft-foreground: #284d8f;
+
+  --radius: 0.625rem;
+
+  --chart-1: #85234f;
+  --chart-2: #b45309;
+  --chart-3: #284d8f;
+  --chart-4: #1d6b35;
+  --chart-5: #6b5560;
+  /* Two-series charts (collected/booked, taken/delivered): checked for colorblind separation */
+  --series-a: #a3365f;
+  --series-b: #c47a28;
+  --sidebar: #2b1d24;
+  --sidebar-foreground: #eadde3;
+  --sidebar-primary: #85234f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #3d2a33;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #4a3440;
+  --sidebar-ring: #f0a8c8;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-heading: 'Fraunces Variable', Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-info-soft: var(--info-soft);
+  --color-info-soft-foreground: var(--info-soft-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-series-a: var(--series-a);
+  --color-series-b: var(--series-b);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+  }
+  h1, h2, h3 {
+    @apply font-heading;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* iOS Safari zooms the page when a field under 16px gets focus */
+@media (max-width: 767px) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+}

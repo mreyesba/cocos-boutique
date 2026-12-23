@@ -33,6 +33,7 @@ jobs:
       DATABASE_URL: postgresql+psycopg://cocos_boutique:cocos_boutique_ci_password@localhost:5432/cocos_boutique_test
       TEST_DATABASE_URL: postgresql+psycopg://cocos_boutique:cocos_boutique_ci_password@localhost:5432/cocos_boutique_test
       DEBUG: "False"
+      SECRET_KEY: ci-only-not-a-real-secret
     steps:
       - uses: actions/checkout@v7
 
