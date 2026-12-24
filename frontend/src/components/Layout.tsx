@@ -60,7 +60,7 @@ export default function Layout() {
     <div className="min-h-svh">
       <header className="bg-sidebar">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-2.5">
-          <span className="font-heading text-xl font-semibold text-sidebar-accent-foreground">Cocos Boutique</span>
+          <span className="font-heading text-xl font-semibold text-sidebar-accent-foreground">Coco’s <span className="font-sans text-base font-normal opacity-80">boutique de disfraces</span></span>
           <div className="hidden flex-1 items-center justify-between gap-6 md:flex">
             {links}
             {account}

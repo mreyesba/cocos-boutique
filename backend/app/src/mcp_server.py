@@ -39,9 +39,10 @@ oauth_provider = CocosOAuthProvider(
 )
 
 mcp = FastMCP(
-    "Cocos Boutique",
+    "Coco’s boutique de disfraces",
     instructions=(
-        "Customers, orders and payments of a boutique. Each order is one item for one customer; "
+        "Customers, orders and payments of a shop that makes and sells costumes, mostly for children. "
+        "Each order is one item (usually a costume) for one customer; "
         "a customer's orders together are their 'bundle'. Money is in Mexican pesos. "
         "Order status goes pending -> ready -> delivered, or cancelled. "
         "People refer to an order by its folio, 8 letters and digits shown as XXXX-XXXX "

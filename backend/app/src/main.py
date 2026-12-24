@@ -19,7 +19,7 @@ Base.metadata.create_all(bind=engine)
 # Clients look for those at the origin root, so it's mounted at "/" below.
 mcp_app = mcp.http_app(path="/mcp")
 
-app = FastAPI(title="Cocos Boutique API", lifespan=mcp_app.lifespan)
+app = FastAPI(title="Coco’s boutique de disfraces API", lifespan=mcp_app.lifespan)
 
 app.add_middleware(
     CORSMiddleware,

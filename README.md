@@ -1,4 +1,4 @@
-# Cocos Boutique
+# Coco’s boutique de disfraces
 
 React/Vite frontend, FastAPI backend, Postgres via Docker — same stack as mediplat.
 

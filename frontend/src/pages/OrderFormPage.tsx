@@ -140,10 +140,10 @@ export function OrderForm({ order, customers = [], onDone, onCancel }: {
           )
         )}
         <Field label="Prenda">
-          <Input required maxLength={120} placeholder="Vestido de noche, ajuste de saco…" value={values.item_name} onChange={set('item_name')} />
+          <Input required maxLength={120} placeholder="Disfraz de dinosaurio, vestido de princesa…" value={values.item_name} onChange={set('item_name')} />
         </Field>
         <Field label="Descripción" optional>
-          <Textarea placeholder="Tela, color, medidas…" value={values.item_description} onChange={set('item_description')} />
+          <Textarea placeholder="Talla o edad, colores, accesorios (capa, corona, máscara)…" value={values.item_description} onChange={set('item_description')} />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Precio total" hint={order && order.paid > 0 ? `No puede quedar por debajo de lo ya pagado (${formatMoney(order.paid)}).` : undefined}>
